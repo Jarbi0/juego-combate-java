@@ -1,0 +1,140 @@
+public class PersonajeGPT {
+
+	static class Personajes{
+		
+		String nombre;
+		int vida;
+		int ataque;
+		int defensa;
+		int pocion;
+		int estamina;
+		
+		
+		
+		//constructor
+		Personajes(String nombre,int vida,int ataque,int defensa, int pocion, int estamina){
+			this.nombre=nombre;
+			this.vida=vida;
+			this.ataque=ataque;
+			this.defensa=defensa;
+			this.pocion=pocion;
+			this.estamina=estamina;
+		}
+		
+		
+		
+		public void ataque(Personajes enemigo1) {
+			enemigo1.recibirDanio(this.ataque);
+		}
+		
+		public void recibirDanio(int danio) {
+			vida= vida-(danio/defensa);
+		}
+		
+		public void info() {
+			System.out.println(nombre + " tiene " + vida + " puntos de vida.");
+		}
+		
+		//creamos num aleatorio para usar la pocion
+		public void usoPocion(int turno, int numAleatorio) {
+			if (numAleatorio == turno){
+				vida+=pocion;
+				System.out.println("El " + nombre +" ha usado una pocion.");
+				
+			}
+		}
+		
+		//creamos num aleatorio para ataque critico
+		public void ataqueCritico(int turno, int numAleatorio2) {
+			if (numAleatorio2 == turno){
+				ataque=60;
+				System.out.println("El " + nombre +" ha hecho critico." + ataque);
+						
+			}
+		}
+		
+		//estamina
+		public void usoEstamina(int estamina, int turnoEstamina) {
+			if (estamina == turnoEstamina){
+				
+				System.out.println("El " + nombre +" descansa." + estamina);
+					
+		}
+		
+	}
+	}
+	
+	public static void main(String[] args) {
+		//creamos num aleatorio para usar la pocion
+		int numAleatorio = (int)((Math.random()*10)/2)+1;
+		int turno=1;  //creamos el turno
+		System.out.println(numAleatorio+"-Pocion");
+		////////
+		//creamos num aleatorio para usar la pocion
+		int numAleatorio2 = (int)((Math.random()*10)/2)+1;
+		System.out.println(numAleatorio2+"-Critico");
+		////////
+		//turno estamina
+		int turnoEstamina=1;
+	 
+		Personajes jugador=new Personajes("Paladin", 100,10,5,20,30);
+		Personajes enemigo1=new Personajes("Orco", 120,7,7,30,10);
+		Personajes enemigo2=new Personajes("Escleto", 80,12,3,10,50);
+		
+		
+		
+		while (jugador.vida >0 && (enemigo1.vida>0 || enemigo2.vida>0 )) {
+			//aqui usamos la pocion
+			jugador.usoPocion(turno,numAleatorio);
+			//aqui usamos critico
+			jugador.ataqueCritico(turno,numAleatorio2);
+			
+			
+			System.out.println("Turno: " + turno);
+			turno++;
+			turnoEstamina++;
+			
+			jugador.ataque(enemigo1);
+			System.out.println("El " + jugador.nombre + " daña a " + enemigo1.nombre);
+			jugador.ataque(enemigo2);
+			System.out.println("El " + jugador.nombre + " daña a " + enemigo2.nombre);
+			
+			System.out.println();
+			
+			enemigo1.ataque(jugador);
+			System.out.println(enemigo1.nombre + " daña a " + jugador.nombre);
+			enemigo2.ataque(jugador);
+			System.out.println(enemigo2.nombre + " daña a " + jugador.nombre);
+		
+			System.out.println();
+			
+			jugador.info();
+			enemigo1.info();
+			enemigo2.info();
+			
+			System.out.println();
+				
+			if (enemigo1.vida <=0) {
+				System.out.println(enemigo1.nombre + " ha muerto.");
+				break;
+			}
+			
+			if (enemigo2.vida <=0) {
+				System.out.println(enemigo2.nombre + " ha muerto.");
+				break;
+			}
+			
+			if (jugador.vida <=0) {
+				System.out.println("El " + jugador.nombre + " ha muerto.");
+				break;
+			}
+					
+		}
+		
+		System.out.println();
+		System.out.println("Fin del juego.");
+		
+		
+	}
+
+}
